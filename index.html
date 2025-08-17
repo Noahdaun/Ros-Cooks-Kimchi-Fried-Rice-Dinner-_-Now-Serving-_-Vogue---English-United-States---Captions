@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Minecraft actors react to tiktok trends  - 자막 플레이어</title>
+  <style>
+    body { margin:0; font-family:sans-serif; background:#f5f8fa; color:#232340; }
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      transition: all .2s;
+      min-height: 100vh;
+      background: #f5f8fa;
+    }
+    .container.horizontal {
+      max-width: 100vw;
+      margin: 0;
+      flex-direction: row;
+      min-height: 100vh;
+      height: 100vh;
+      background: #f5f8fa;
+    }
+    .left-panel {
+  width: 40%;
+  min-width: 320px;
+  background: #f5f8fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  z-index: 100;
+}
+
+    .right-panel {
+      width: 60%;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      border-left: 2px solid #dbeafe;
+      min-height: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 0;
+    }
+    #fixed-top-group, #fixed-top-group-vert {
+      width: 100%;
+      background: #f5f8fa;
+      box-shadow: 0 4px 16px #d5dae533;
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: 12px;
+    }
+    #player, #player-vert {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      border-radius: 18px 18px 0 0;
+      background: #000;
+      box-shadow: 0 2px 10px #cdd4e7;
+      display: block;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    #fixed-controls, #fixed-controls-vert {
+      width: 100%;
+      background: #f5f8fa;
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: 4px;
+    }
+    #progress, #progress-vert {
+      margin:12px 18px 8px 18px;
+      font-size:17px;
+      font-weight:500;
+      text-align:right;
+    }
+    #controls, #controls-vert {
+      display:flex;
+      gap:10px;
+      margin:0 18px 10px 18px;
+      align-items:center;
+      justify-content:center;
+    }
+    #controls button, #controls-vert button {
+      font-size:15px; padding:7px 14px; border-radius:10px; border:none;
+      background:#dbeafe; color:#232340; cursor:pointer;
+      transition: .13s;
+      white-space: nowrap;
+    }
+    #controls button.active, #controls-vert button.active { background:#232340; color:#fff; }
+    #mode-btn, #layout-btn, #mode-btn-vert, #layout-btn-vert {
+      font-size:14px; padding:6px 12px; border-radius:9px; border:none;
+      background:#fed7aa; color:#c2410c; cursor:pointer; margin-left:8px;
+      white-space: nowrap;
+    }
+    #mode-btn.active, #layout-btn.active, #mode-btn-vert.active, #layout-btn-vert.active { background:#c2410c; color:#fff;}
+    #subs-vert {
+      display:flex; flex-direction:column; gap:12px;
+      padding:0 0 24px 0;
+      width: 100%;
+      align-items: center;
+      flex: 1;
+      overflow-y: auto;
+      max-height: calc(100vh - 330px);
+      min-height: 0;
+    }
+    #subs {
+      display:flex; flex-direction:column; gap:12px;
+      padding:0 0 24px 0;
+      width: 100%;
+      align-items: stretch;
+    }
+    .sub-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 100vw;
+      min-width: 0;
+      gap: 10px;
+      box-sizing: border-box;
+      margin: 0 auto;
+      transition: outline 0.15s, box-shadow 0.15s;
+    }
+    .sub-row.active {
+      outline: 3px solid #3b82f6 !important;
+      border-radius: 16px;
+      box-shadow: 0 0 0 2px #93c5fd66;
+      z-index: 1;
+    }
+    .sub-btn {
+      flex: 1 1 0%;
+      min-width: 0;
+      max-width: 100%;
+      font-size: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      border: none;
+      background: #e0e7ff;
+      color: #232340;
+      text-align: left;
+      transition: .13s;
+      white-space: normal;
+      line-height: 1.3;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      box-sizing: border-box;
+    }
+    .hide-btn, .check-btn {
+      flex-shrink: 0;
+      min-width: 44px;
+      max-width: 44px;
+      height: 44px;
+      font-size: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .container.horizontal .sub-btn {
+      font-size: 30px;
+      padding: 18px 32px;
+    }
+    .container.horizontal .hide-btn,
+    .container.horizontal .check-btn {
+      font-size: 30px;
+      min-width: 52px;
+      max-width: 52px;
+      height: 52px;
+    }
+    .sub-btn:active { background:#a5b4fc; }
+    .sub-btn.learned { background:#a7f3d0; color:#157348; text-decoration:line-through; }
+    .hide-btn.active { color:#3b3b3b; }
+    .check-btn.checked { color:#22c55e; }
+    #vertical-root {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f5f8fa;
+      height: 100vh;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    #fixed-top-group-vert {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #f5f8fa;
+    }
+    @media (max-width: 900px) {
+      .container.horizontal .left-panel, .container.horizontal .right-panel { width: 100%; min-width:0;}
+      .container.horizontal { flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .container, .container.horizontal { flex-direction: column !important; max-width: 100vw !important; }
+      .left-panel, .right-panel { width: 100% !important; min-width:0;}
+      #fixed-top-group, #fixed-top-group-vert { border-radius:0 0 14px 14px; }
+      #player, #player-vert { border-radius:0;}
+      #fixed-controls, #fixed-controls-vert { border-radius:0 0 14px 14px;}
+      .sub-btn { font-size:15px; padding:12px;}
+      #progress, #progress-vert { font-size:14px;}
+      #vertical-root { max-width: 100vw; }
+      .sub-row { max-width: 100vw; }
+      .sub-btn { max-width: 98vw; }
+      .container.horizontal .sub-btn { font-size: 18px; }
+      .container.horizontal .hide-btn, .container.horizontal .check-btn { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="container">
+  <!-- 가로모드(좌우) 패널 -->
+  <div class="left-panel" id="left-panel" style="display:none">
+    <div id="fixed-top-group">
+      <iframe id="player" src="https://www.youtube.com/embed/IUkjwhuWU74?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <div id="fixed-controls">
+        <div id="progress"></div>
+        <div id="controls">
+          <button id="show-all" class="active">전체 보기</button>
+          <button id="show-learned">외웠음 보기</button>
+          <button id="mode-btn" class="active">한줄 재생</button>
+          <button id="layout-btn" title="세로모드로 전환">세로모드</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="right-panel" id="right-panel" style="display:none">
+    <div id="subs"></div>
+  </div>
+  <!-- 세로모드 패널 -->
+  <div id="vertical-root">
+    <div id="fixed-top-group-vert">
+      <iframe id="player-vert" src="https://www.youtube.com/embed/IUkjwhuWU74?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <div id="fixed-controls-vert">
+        <div id="progress-vert"></div>
+        <div id="controls-vert">
+          <button id="show-all-vert" class="active">전체 보기</button>
+          <button id="show-learned-vert">외웠음 보기</button>
+          <button id="mode-btn-vert" class="active">한줄 재생</button>
+          <button id="layout-btn-vert" title="가로모드로 전환">가로모드</button>
+        </div>
+      </div>
+    </div>
+    <div id="subs-vert"></div>
+  </div>
+</div>
+<script>
+const SUBS = [
+  { "text": "Hi, Vogue, I'm Rosie.", "start": 11.88, "end": 13.74 },
+  { "text": "I'm Rose.", "start": 13.751, "end": 14.94 },
+  { "text": "Today I am gonna be making you kimchi fried rice and somaek,", "start": 14.94, "end": 19.5 },
+  { "text": "my favorite drink to drink while playing APT.", "start": 19.5, "end": 23.027 },
+  { "text": "APT is the name of my single  that just dropped", "start": 24.219, "end": 28.86 },
+  { "text": "and APT is actually a Korean drinking game", "start": 28.86, "end": 31.62 },
+  { "text": "that I love to play with my friends.", "start": 31.62, "end": 33.421 },
+  { "text": "I'm so nervous.", "start": 33.443, "end": 35.73 },
+  { "text": "In Korea, you call beer maekju.", "start": 35.73, "end": 38.28 },
+  { "text": "So you mix the two words,  so from soju and maek from maekju", "start": 38.28, "end": 42.78 },
+  { "text": "so it's called somaek", "start": 42.78, "end": 43.92 },
+  { "text": "and it's just like a perfect combination", "start": 43.92, "end": 45.93 },
+  { "text": "between soju and beer.", "start": 45.93, "end": 48.09 },
+  { "text": "It just makes the beer a little more alcoholic", "start": 48.09, "end": 50.52 },
+  { "text": "which we love.", "start": 50.52, "end": 51.393 },
+  { "text": "And you just mix it like this and you do that.", "start": 82.65, "end": 88.594 },
+  { "text": "Let me taste it.", "start": 88.95, "end": 89.863 },
+  { "text": "So good.", "start": 95.398, "end": 96.072 },
+  { "text": "That's literally it.", "start": 96.143, "end": 97.41 },
+  { "text": "So basically we were hanging out  in the studio", "start": 97.41, "end": 100.56 },
+  { "text": "and I was like, how about I teach you guys", "start": 100.56, "end": 102.57 },
+  { "text": "some drinking games, Korean drinking games,", "start": 102.57, "end": 104.4 },
+  { "text": "and then I started doing it.", "start": 104.4, "end": 105.503 },
+  { "text": "Apat which is apartment shortened.", "start": 105.514, "end": 108.39 },
+  { "text": "And so we were playing APT", "start": 140.22, "end": 142.41 },
+  { "text": "and the next day I was like, okay, today's the day,", "start": 142.41, "end": 145.14 },
+  { "text": "I think we should write the song and we did", "start": 145.14, "end": 147.99 },
+  { "text": "but then I remember going home kind of freaked out.", "start": 147.99, "end": 150.09 },
+  { "text": "I was like, is this okay", "start": 150.09, "end": 151.23 },
+  { "text": "that I've written like a song about like a drinking game?", "start": 151.23, "end": 154.14 },
+  { "text": "Is this too unserious?", "start": 154.14, "end": 155.58 },
+  { "text": "And so I like got all of the producers and songwriters", "start": 155.58, "end": 158.61 },
+  { "text": "to delete the song off of their phones.", "start": 158.61, "end": 161.04 },
+  { "text": "But then I'm like, bring it back out, bring it back out.", "start": 174.071, "end": 176.31 },
+  { "text": "People are obsessed with it.", "start": 176.31, "end": 177.9 },
+  { "text": "And then we finished it off.", "start": 177.9, "end": 179.43 },
+  { "text": "Oh yes, yes, you're smart, thank you.", "start": 196.11, "end": 199.14 },
+  { "text": "I'm obsessed with cilantro and I put it with everything.", "start": 199.14, "end": 202.02 },
+  { "text": "This is gonna be so controversial", "start": 202.02, "end": 203.4 },
+  { "text": "'cause I'm sure there's a lot of people who hate cilantro", "start": 203.4, "end": 205.89 },
+  { "text": "but I think I'm a bit weird though.", "start": 205.89, "end": 208.95 },
+  { "text": "This is my own thing.", "start": 208.95, "end": 210.207 },
+  { "text": "Mm.", "start": 214.624, "end": 218.67 },
+  { "text": "Okay, let's get started.", "start": 269.49, "end": 270.81 },
+  { "text": "Can everybody tell  I'm like really nervous right now?", "start": 270.81, "end": 273.6 },
+  { "text": "Let's set the record straight.", "start": 273.6, "end": 275.01 },
+  { "text": "I was born in New Zealand", "start": 275.01, "end": 276.54 },
+  { "text": "and I moved to Australia when I was eight years old.", "start": 276.54, "end": 279.42 },
+  { "text": "But you know what I noticed?", "start": 361.2, "end": 363.45 },
+  { "text": "I might be wrong  but I feel like Korean Spam", "start": 363.45, "end": 366.27 },
+  { "text": "tastes a bit better.", "start": 366.27, "end": 367.413 },
+  { "text": "Am I causing drama?", "start": 369.81, "end": 370.983 },
+  { "text": "I grew up eating really healthy.", "start": 371.91, "end": 373.2 },
+  { "text": "My mom would be like,  she's kind of like a health freak", "start": 373.2, "end": 375.87 },
+  { "text": "So this morning,  I actually had my very first meeting.", "start": 422.46, "end": 425.07 },
+  { "text": "It was like offline.", "start": 425.07, "end": 426.6 },
+  { "text": "And I was really shocked", "start": 426.6, "end": 427.8 },
+  { "text": "because that was the first time  I was talking about the album coming out.", "start": 427.8, "end": 430.59 },
+  { "text": "And to my surprise, I actually cried", "start": 430.59, "end": 433.93 },
+  { "text": "and I was like, why am I crying?", "start": 435.39, "end": 437.22 },
+  { "text": "And I made the best and I was like,", "start": 437.22, "end": 438.57 },
+  { "text": "this is happy tears by the way.", "start": 438.57, "end": 439.8 },
+  { "text": "I'm not sad in any type of way.", "start": 439.8, "end": 441.39 },
+  { "text": "I'm really, really happy.", "start": 441.39, "end": 442.53 },
+  { "text": "I always knew it's something very personal to me", "start": 442.53, "end": 445.41 },
+  { "text": "but it's been a long journey.", "start": 445.41, "end": 447.573 },
+  { "text": "It hasn't been the easiest", "start": 448.77, "end": 450.39 },
+  { "text": "'cause in the process of me writing  this album,", "start": 450.39, "end": 454.53 },
+  { "text": "I was trying to be independent.", "start": 454.53, "end": 456.21 },
+  { "text": "I was out here trying to navigate", "start": 456.21, "end": 458.97 },
+  { "text": "this next chapter of my life", "start": 458.97, "end": 460.5 },
+  { "text": "But here you go.", "start": 587.25, "end": 588.483 },
+  { "text": "That's my beautiful kimchi fried rice.", "start": 589.74, "end": 593.49 },
+  { "text": "Let's get the perfect bite with the egg yolk.", "start": 593.49, "end": 596.73 },
+  { "text": "Yolk is my favorite part.", "start": 596.73, "end": 598.74 },
+  { "text": "Here we go.", "start": 598.74, "end": 599.573 },
+  { "text": "I'm really proud.", "start": 608.07, "end": 609.48 },
+  { "text": "This is the first thing I'm doing today.", "start": 609.48, "end": 611.34 },
+  { "text": "This is like already the best day of my life.", "start": 611.34, "end": 613.14 },
+  { "text": "I think I'm ready to go back  and have more of this,", "start": 613.14, "end": 615.87 },
+  { "text": "more of that with my staff.", "start": 615.87, "end": 617.553 },
+  { "text": "It's so good.", "start": 618.69, "end": 619.803 },
+  { "text": "Yummy.", "start": 622.83, "end": 623.663 },
+];
+
+
+
+
+const STORAGE_KEY = 'subStatus_asianfood_yt';
+let status = {};
+let mode = 'vertical'; // vertical | horizontal
+let playingSubIdx = null;
+let pausedSubIdx = null;
+let paused = false;
+let playMode = 'single';
+let timeoutId, player, playerVert, currentView = 'all';
+
+// 추가: 마지막 클릭 자막 index
+let selectedSubIdx = null;
+
+function loadStatus() {
+  try {
+    status = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    for (let i=0; i<SUBS.length; i++) {
+      if (!status[i]) status[i]={hide:false,learned:false};
+    }
+  } catch { status = {}; }
+}
+function saveStatus() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(status));
+}
+
+function renderSubs(view='all', mode='vertical') {
+  const subsDiv = (mode==='vertical') ? document.getElementById('subs-vert') : document.getElementById('subs');
+  subsDiv.innerHTML = '';
+  let learned = 0;
+  SUBS.forEach((sub, idx) => {
+    if (view==='learned' && !status[idx].learned) return;
+    if (status[idx].learned) learned++;
+    const row = document.createElement('div');
+    row.className = 'sub-row';
+    if (idx === selectedSubIdx) row.className += ' active';
+    const btn = document.createElement('button');
+    btn.className = 'sub-btn' + (status[idx].learned ? ' learned':'');
+    btn.innerText = status[idx].hide ? '🙈' : sub.text;
+    btn.onclick = () => playPauseOrRestartSub(idx, mode);
+    const hideBtn = document.createElement('button');
+    hideBtn.className = 'hide-btn' + (status[idx].hide ? ' active' : '');
+    hideBtn.innerText = '🙈';
+    hideBtn.title = status[idx].hide ? '자막 보이기' : '자막 숨기기';
+    hideBtn.onclick = (e) => {
+      status[idx].hide = !status[idx].hide;
+      saveStatus(); renderSubs(currentView, mode);
+      e.stopPropagation();
+    };
+    const checkBtn = document.createElement('button');
+    checkBtn.className = 'check-btn' + (status[idx].learned ? ' checked':'');
+    checkBtn.innerText = '✔️';
+    checkBtn.title = status[idx].learned ? '외웠음 해제' : '외웠음';
+    checkBtn.onclick = (e) => {
+      status[idx].learned = !status[idx].learned;
+      saveStatus(); renderSubs(currentView, mode);
+      e.stopPropagation();
+    };
+    row.appendChild(btn);
+    row.appendChild(hideBtn);
+    row.appendChild(checkBtn);
+    subsDiv.appendChild(row);
+  });
+  let percent = SUBS.length ? Math.round(learned/SUBS.length*100) : 0;
+  const prog = (mode==='vertical') ? document.getElementById('progress-vert') : document.getElementById('progress');
+  if (prog) prog.innerHTML =
+    `진행률: <b>${percent}%</b> (${learned}/${SUBS.length})`;
+}
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player');
+  playerVert = new YT.Player('player-vert');
+}
+window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+// 클릭한 자막 줄만 테두리 남기고, 재생이 끝나도 유지
+function playPauseOrRestartSub(idx, mode='vertical') {
+  selectedSubIdx = idx;
+  renderSubs(currentView, mode);
+  const curPlayer = (mode === 'vertical') ? playerVert : player;
+  if (!curPlayer || !curPlayer.seekTo) return;
+  const state = curPlayer.getPlayerState();
+  if (playingSubIdx !== idx) {
+    playSubByMode(idx, mode);
+    playingSubIdx = idx;
+    pausedSubIdx = null;
+    paused = false;
+    return;
+  }
+  if (state === 1) {
+    curPlayer.pauseVideo();
+    if (timeoutId) clearTimeout(timeoutId);
+    paused = true;
+    pausedSubIdx = idx;
+    playingSubIdx = null;
+    return;
+  }
+  if (state === 2 && paused && pausedSubIdx === idx) {
+    playSubByMode(idx, mode);
+    playingSubIdx = idx;
+    paused = false;
+    pausedSubIdx = null;
+    return;
+  }
+  playSubByMode(idx, mode);
+  playingSubIdx = idx;
+  paused = false;
+  pausedSubIdx = null;
+}
+function playSubByMode(idx, mode='vertical') {
+  const curPlayer = (mode === 'vertical') ? playerVert : player;
+  let start = SUBS[idx].start;
+  let end;
+  if (playMode === 'single') {
+    end = SUBS[idx].end;
+  } else {
+    end = (SUBS[idx+1] ? SUBS[idx+1].end : SUBS[idx].end);
+  }
+  curPlayer.seekTo(start, true);
+  curPlayer.playVideo();
+  if (timeoutId) clearTimeout(timeoutId);
+  timeoutId = setTimeout(() => {
+    curPlayer.pauseVideo();
+    playingSubIdx = null;
+    paused = false;
+    pausedSubIdx = null;
+    // 재생 종료 시에도 selectedSubIdx는 그대로, outline 유지!
+  }, (end - start) * 1000);
+}
+function setLayout(newMode) {
+  mode = newMode;
+  const cont = document.getElementById('container');
+  if (mode === 'horizontal') {
+    cont.classList.add('horizontal');
+    document.getElementById('left-panel').style.display = '';
+    document.getElementById('right-panel').style.display = '';
+    document.getElementById('vertical-root').style.display = 'none';
+    renderSubs(currentView, 'horizontal');
+  } else {
+    cont.classList.remove('horizontal');
+    document.getElementById('left-panel').style.display = 'none';
+    document.getElementById('right-panel').style.display = 'none';
+    document.getElementById('vertical-root').style.display = '';
+    renderSubs(currentView, 'vertical');
+  }
+}
+function setHandlers() {
+  // 세로모드
+  document.getElementById('show-all-vert').onclick = function() {
+    currentView='all';
+    this.classList.add('active');
+    document.getElementById('show-learned-vert').classList.remove('active');
+    renderSubs('all', 'vertical');
+  };
+  document.getElementById('show-learned-vert').onclick = function() {
+    currentView='learned';
+    this.classList.add('active');
+    document.getElementById('show-all-vert').classList.remove('active');
+    renderSubs('learned', 'vertical');
+  };
+  document.getElementById('mode-btn-vert').onclick = function() {
+    if (playMode === 'single') {
+      playMode = 'next';
+      this.textContent = '다음줄까지 재생';
+      this.classList.add('active');
+    } else {
+      playMode = 'single';
+      this.textContent = '한줄 재생';
+      this.classList.remove('active');
+    }
+  };
+  document.getElementById('layout-btn-vert').onclick = function() {
+    setLayout('horizontal');
+  };
+  // 가로모드
+  document.getElementById('show-all').onclick = function() {
+    currentView='all';
+    this.classList.add('active');
+    document.getElementById('show-learned').classList.remove('active');
+    renderSubs('all', 'horizontal');
+  };
+  document.getElementById('show-learned').onclick = function() {
+    currentView='learned';
+    this.classList.add('active');
+    document.getElementById('show-all').classList.remove('active');
+    renderSubs('learned', 'horizontal');
+  };
+  document.getElementById('mode-btn').onclick = function() {
+    if (playMode === 'single') {
+      playMode = 'next';
+      this.textContent = '다음줄까지 재생';
+      this.classList.add('active');
+    } else {
+      playMode = 'single';
+      this.textContent = '한줄 재생';
+      this.classList.remove('active');
+    }
+  };
+  document.getElementById('layout-btn').onclick = function() {
+    setLayout('vertical');
+  };
+}
+window.onload = function() {
+  loadStatus();
+  setHandlers();
+  setLayout('vertical'); // 기본 세로모드
+  const tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.body.appendChild(tag);
+};
+</script>
+</body>
+</html>
